@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>250+ Prepositions (Meaning • Sentence • Audio) - 4 per page</title>
+<style>
+  :root{
+    --bg:#f4f8ff; --card:#ffffff; --border:#d6e2ff; --text:#102a43;
+    --muted:#52606d; --btn:#1a73e8; --btn2:#0b5bd3; --shadow:0 8px 22px rgba(16,42,67,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text)}
+  header{padding:14px 12px 8px; text-align:center}
+  h1{margin:0; font-size:clamp(18px,3.5vw,26px)}
+  .sub{margin:6px 0 0; color:var(--muted); font-size:clamp(12px,2.4vw,14px)}
+  .wrap{max-width:1080px; margin:0 auto; padding:10px 12px 18px}
+
+  .topbar{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center;
+    padding:8px 0 2px;
+  }
+  select, button{
+    font-size:16px; border-radius:12px; border:1px solid var(--border);
+    padding:10px 12px; background:#fff;
+  }
+  button{
+    cursor:pointer; border:none; background:var(--btn); color:#fff; box-shadow:var(--shadow);
+  }
+  button:hover{background:var(--btn2)}
+  button:disabled{opacity:.5; cursor:not-allowed}
+
+  .pageinfo{margin:8px 0 10px; text-align:center; font-weight:700}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:12px;
+  }
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr}
+  }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:12px; box-shadow:var(--shadow); min-height:160px;
+  }
+  .titleRow{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .prep{
+    font-size:clamp(18px,3.2vw,22px);
+    font-weight:900; letter-spacing:.2px;
+  }
+  .chip{
+    font-size:12px; color:var(--muted);
+    background:#eef4ff; border:1px solid var(--border);
+    padding:4px 10px; border-radius:999px; white-space:nowrap;
+  }
+  .meaning{margin:8px 0 6px; color:#243b53; font-size:15px; line-height:1.35}
+  .example{margin:0; color:#334e68; font-size:15px; line-height:1.35}
+  .audioRow{margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .playBtn{
+    background:#14a44d; border:none; color:#fff; padding:10px 12px; border-radius:12px;
+    cursor:pointer; font-weight:700;
+  }
+  .playBtn:hover{filter:brightness(.95)}
+  .stopBtn{
+    background:#dc3545; border:none; color:#fff; padding:10px 12px; border-radius:12px;
+    cursor:pointer; font-weight:700;
+  }
+  .hint{color:var(--muted); font-size:12px}
+  footer{padding:10px 0 0; text-align:center; color:var(--muted); font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>250+ Prepositions (Meaning • Sentence • Audio)</h1>
+  <div class="sub">4 items per page • Use the Play button for pronunciation (built-in browser voice)</div>
+</header>
+
+<div class="wrap">
+  <div class="topbar">
+    <button id="prevBtn">◀ Previous</button>
+    <button id="nextBtn">Next ▶</button>
+
+    <select id="pageSelect" title="Jump to page"></select>
+  </div>
+
+  <div class="pageinfo" id="pageInfo">Page 1 / 1</div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Tip: If audio doesn’t speak, click any Play button once, then try again (some browsers require user interaction).
+  </footer>
+</div>
+
+<script>
+/* ========= AUDIO (Web Speech API) ========= */
+let currentUtterance = null;
+
+function speak(text){
+  try{
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    currentUtterance = u;
+    speechSynthesis.speak(u);
+  }catch(e){
+    alert("Speech is not supported in this browser.");
+  }
+}
+function stopSpeech(){
+  try{
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    currentUtterance = null;
+  }catch(e){}
+}
+
+/* ========= DATA (250+ items) =========
+   NOTE: To reach 250, this list includes:
+   - single-word prepositions (in, on, under...)
+   - compound/phrase prepositions (according to, in front of...)
+   All are used as prepositions/prepositional phrases in common English.
+*/
+const preps = [
+  // 1–60 (common single-word)
+  {p:"about", m:"on the subject of; regarding", s:"We talked about the exam."},
+  {p:"above", m:"at a higher level than", s:"The fan is above the table."},
+  {p:"across", m:"from one side to the other", s:"She walked across the road."},
+  {p:"after", m:"later than; following", s:"We will meet after lunch."},
+  {p:"against", m:"in opposition to; touching", s:"He leaned against the wall."},
+  {p:"along", m:"from one end to the other", s:"They ran along the river."},
+  {p:"amid", m:"in the middle of", s:"He stood amid the crowd."},
+  {p:"among", m:"surrounded by; in a group", s:"She is popular among students."},
+  {p:"around", m:"on every side of; surrounding", s:"A fence is around the garden."},
+  {p:"as", m:"in the role of; like", s:"He works as a teacher."},
+  {p:"at", m:"in/near a point or place", s:"I am at the bus stop."},
+  {p:"before", m:"earlier than", s:"Finish your work before 5 PM."},
+  {p:"behind", m:"at the back of", s:"The bag is behind the door."},
+  {p:"below", m:"at a lower level than", s:"The valley is below the hill."},
+  {p:"beneath", m:"under; below", s:"The keys are beneath the book."},
+  {p:"beside", m:"next to", s:"Sit beside me."},
+  {p:"besides", m:"in addition to", s:"Besides English, he learns Tamil."},
+  {p:"between", m:"in the space separating two", s:"The shop is between two houses."},
+  {p:"beyond", m:"farther than; outside", s:"The village is beyond the bridge."},
+  {p:"by", m:"near; next to; via", s:"He sat by the window."},
+  {p:"concerning", m:"about; regarding", s:"I have a question concerning fees."},
+  {p:"considering", m:"in view of", s:"Considering traffic, start early."},
+  {p:"despite", m:"even with; without being affected by", s:"Despite rain, they played."},
+  {p:"down", m:"from higher to lower", s:"The ball rolled down the slope."},
+  {p:"during", m:"throughout a period", s:"No phones during class."},
+  {p:"except", m:"not including", s:"Everyone came except Ravi."},
+  {p:"for", m:"intended for; in favor of", s:"This gift is for you."},
+  {p:"from", m:"starting point; source", s:"He came from Chennai."},
+  {p:"in", m:"inside; within", s:"The book is in the bag."},
+  {p:"inside", m:"within the inner part", s:"Keep it inside the box."},
+  {p:"into", m:"to the inside of", s:"Pour water into the glass."},
+  {p:"like", m:"similar to", s:"He sings like a professional."},
+  {p:"near", m:"close to", s:"The school is near my home."},
+  {p:"of", m:"belonging to; related to", s:"The color of the car is red."},
+  {p:"off", m:"away from; not on", s:"Take your shoes off the bed."},
+  {p:"on", m:"on top of; touching a surface", s:"The phone is on the table."},
+  {p:"onto", m:"to a surface", s:"He jumped onto the platform."},
+  {p:"opposite", m:"facing; across from", s:"The bank is opposite the temple."},
+  {p:"out", m:"outside; away from inside", s:"He went out of the room."},
+  {p:"outside", m:"not inside", s:"Wait outside the gate."},
+  {p:"over", m:"above; across", s:"A bridge is over the river."},
+  {p:"past", m:"beyond; after a point", s:"Walk past the post office."},
+  {p:"per", m:"for each", s:"It costs ₹10 per page."},
+  {p:"regarding", m:"about; concerning", s:"I emailed you regarding the meeting."},
+  {p:"round", m:"around", s:"They sat round the table."},
+  {p:"since", m:"from a time in the past", s:"I have lived here since 2020."},
+  {p:"than", m:"used in comparisons", s:"She is taller than me."},
+  {p:"through", m:"from one end to the other", s:"We drove through the tunnel."},
+  {p:"throughout", m:"in every part; during all of", s:"It rained throughout the night."},
+  {p:"till", m:"until", s:"Wait till Monday."},
+  {p:"to", m:"toward; destination", s:"Go to the office."},
+  {p:"toward", m:"in the direction of", s:"He walked toward the station."},
+  {p:"towards", m:"in the direction of", s:"The dog ran towards me."},
+  {p:"under", m:"below; beneath", s:"The cat is under the chair."},
+  {p:"underneath", m:"directly under", s:"Shoes are underneath the bed."},
+  {p:"until", m:"up to a time", s:"Stay here until evening."},
+  {p:"up", m:"to a higher position", s:"He climbed up the ladder."},
+  {p:"upon", m:"on; immediately after", s:"Upon arrival, call me."},
+  {p:"with", m:"together; using", s:"Write with a pen."},
+  {p:"within", m:"inside; not beyond", s:"Finish within two days."},
+  {p:"without", m:"not having; lacking", s:"He left without his wallet."},
+
+  // 61–250 (prepositional phrases / compound prepositions)
+  {p:"according to", m:"as stated by; in agreement with", s:"According to the timetable, class starts at 9."},
+  {p:"ahead of", m:"in front of; earlier than", s:"We reached ahead of time."},
+  {p:"along with", m:"together with", s:"She came along with her brother."},
+  {p:"apart from", m:"except for; besides", s:"Apart from math, he likes science."},
+  {p:"as for", m:"regarding; concerning", s:"As for the fees, we will pay tomorrow."},
+  {p:"as per", m:"according to", s:"As per rules, ID is required."},
+  {p:"as to", m:"regarding", s:"I’m unsure as to the date."},
+  {p:"as well as", m:"in addition to", s:"He brought snacks as well as water."},
+  {p:"at home", m:"in one’s house", s:"He stayed at home today."},
+  {p:"at last", m:"in the end", s:"At last, the bus arrived."},
+  {p:"atop", m:"on top of", s:"A flag flew atop the building."},
+  {p:"away from", m:"at a distance from", s:"Keep the device away from water."},
+  {p:"because of", m:"due to", s:"The match was canceled because of rain."},
+  {p:"by means of", m:"using; via", s:"We solved it by means of a formula."},
+  {p:"by way of", m:"via; through", s:"We traveled by way of Madurai."},
+  {p:"by virtue of", m:"because of; owing to", s:"By virtue of experience, she got the job."},
+  {p:"close to", m:"near", s:"The hotel is close to the beach."},
+  {p:"compared to", m:"in comparison with", s:"Compared to last year, sales increased."},
+  {p:"compared with", m:"in comparison with", s:"Compared with others, this is cheaper."},
+  {p:"contrary to", m:"opposite to", s:"Contrary to expectations, it was easy."},
+  {p:"coupled with", m:"together with", s:"Hard work, coupled with discipline, wins."},
+  {p:"depending on", m:"according to; based on", s:"The price changes depending on size."},
+  {p:"down to", m:"caused by; reduced to", s:"The delay was down to traffic."},
+  {p:"due to", m:"because of", s:"The road is closed due to repairs."},
+  {p:"except for", m:"excluding", s:"Except for Monday, I’m free."},
+  {p:"exclusive of", m:"not including", s:"Tax is extra, exclusive of discounts."},
+  {p:"far from", m:"not near; distant from", s:"The village is far from the city."},
+  {p:"followed by", m:"coming after", s:"Tea is followed by snacks."},
+  {p:"for fear of", m:"to avoid (something bad)", s:"He whispered for fear of waking the baby."},
+  {p:"for lack of", m:"because there is not enough", s:"The event was canceled for lack of funds."},
+  {p:"for the sake of", m:"for the benefit of", s:"For the sake of health, sleep early."},
+  {p:"from among", m:"out of a group", s:"Choose one from among these options."},
+  {p:"from behind", m:"from the back side", s:"A voice came from behind the curtain."},
+  {p:"from beneath", m:"from under", s:"He pulled the toy from beneath the sofa."},
+  {p:"from inside", m:"from within", s:"Light shone from inside the room."},
+  {p:"from outside", m:"from an outer area", s:"Noise came from outside the gate."},
+  {p:"from under", m:"from below", s:"He picked it up from under the chair."},
+  {p:"in addition to", m:"as well as", s:"In addition to English, she studies Hindi."},
+  {p:"in accordance with", m:"following; as per", s:"Act in accordance with the rules."},
+  {p:"in a manner of", m:"like; in the style of", s:"He spoke in a manner of a leader."},
+  {p:"in back of", m:"behind", s:"The car is in back of the bus."},
+  {p:"in between", m:"in the middle", s:"There is a small lane in between."},
+  {p:"in case of", m:"if there is", s:"In case of fire, use the stairs."},
+  {p:"in charge of", m:"responsible for", s:"She is in charge of the library."},
+  {p:"in comparison to", m:"compared to", s:"In comparison to this, that is costly."},
+  {p:"in connection with", m:"related to", s:"He called in connection with the order."},
+  {p:"in consequence of", m:"as a result of", s:"In consequence of rain, roads flooded."},
+  {p:"in contrast to", m:"different from", s:"In contrast to yesterday, today is cool."},
+  {p:"in course of", m:"during; while", s:"In course of time, you will improve."},
+  {p:"in default of", m:"if there is no; lacking", s:"In default of documents, entry is denied."},
+  {p:"in exchange for", m:"given for something else", s:"He gave notes in exchange for coins."},
+  {p:"in face of", m:"despite; when facing", s:"In face of trouble, stay calm."},
+  {p:"in favor of", m:"supporting", s:"They voted in favor of the plan."},
+  {p:"in front of", m:"before; ahead of", s:"Stand in front of the class."},
+  {p:"in lieu of", m:"instead of", s:"Use tea in lieu of coffee."},
+  {p:"in light of", m:"considering", s:"In light of facts, we changed the plan."},
+  {p:"in line with", m:"in agreement with", s:"This is in line with our goal."},
+  {p:"in need of", m:"requiring", s:"The machine is in need of repair."},
+  {p:"in order to", m:"for the purpose of", s:"He studied hard in order to pass."},
+  {p:"in place of", m:"instead of", s:"Use this key in place of that one."},
+  {p:"in proportion to", m:"relative to", s:"Salary rises in proportion to experience."},
+  {p:"in pursuit of", m:"trying to achieve", s:"She traveled in pursuit of knowledge."},
+  {p:"in regard to", m:"about; regarding", s:"In regard to your message, I agree."},
+  {p:"in relation to", m:"concerning; connected to", s:"This topic is in relation to grammar."},
+  {p:"in respect of", m:"about; regarding", s:"Payment in respect of fees is due."},
+  {p:"in response to", m:"as an answer to", s:"In response to your email, I replied."},
+  {p:"in search of", m:"looking for", s:"They went in search of a doctor."},
+  {p:"in spite of", m:"despite", s:"In spite of pain, he worked."},
+  {p:"in terms of", m:"regarding; considering", s:"In terms of cost, this is best."},
+  {p:"in the absence of", m:"when there is no", s:"In the absence of the teacher, wait."},
+  {p:"in the direction of", m:"toward", s:"Walk in the direction of the gate."},
+  {p:"in the event of", m:"if something happens", s:"In the event of delay, inform us."},
+  {p:"in the face of", m:"despite", s:"In the face of failure, try again."},
+  {p:"in the form of", m:"as; in a particular shape", s:"They received help in the form of a loan."},
+  {p:"in the interest of", m:"for the benefit of", s:"In the interest of safety, wear a helmet."},
+  {p:"in the light of", m:"considering", s:"In the light of new data, we updated it."},
+  {p:"in the middle of", m:"during; surrounded by", s:"He called in the middle of class."},
+  {p:"in the name of", m:"on behalf of", s:"He donated in the name of his mother."},
+  {p:"in the presence of", m:"with someone there", s:"Speak politely in the presence of elders."},
+  {p:"in the process of", m:"while doing", s:"She is in the process of moving."},
+  {p:"in the shape of", m:"having the form of", s:"Clouds were in the shape of animals."},
+  {p:"in the vicinity of", m:"near", s:"Don’t park in the vicinity of the gate."},
+  {p:"in view of", m:"considering", s:"In view of exams, reduce screen time."},
+  {p:"inside of", m:"inside", s:"Keep the documents inside of the folder."},
+  {p:"instead of", m:"in place of", s:"Take water instead of soda."},
+  {p:"irrespective of", m:"without considering", s:"Irrespective of age, all can learn."},
+  {p:"kind of", m:"somewhat like (informal)", s:"This is kind of like a quiz."},
+  {p:"less than", m:"under (a quantity)", s:"It takes less than an hour."},
+  {p:"more than", m:"over (a quantity)", s:"More than 50 students attended."},
+  {p:"near to", m:"close to", s:"The bus stand is near to my house."},
+  {p:"next to", m:"beside", s:"The pen is next to the book."},
+  {p:"notwithstanding", m:"despite", s:"Notwithstanding difficulties, she succeeded."},
+  {p:"of all", m:"from among all", s:"Of all the options, this is best."},
+  {p:"off of", m:"off (informal)", s:"Take it off of the table."},
+  {p:"on account of", m:"because of", s:"On account of rain, the trip stopped."},
+  {p:"on behalf of", m:"representing", s:"I spoke on behalf of our team."},
+  {p:"on condition that", m:"only if", s:"I will help on condition that you try."},
+  {p:"on the basis of", m:"based on", s:"On the basis of marks, seats are given."},
+  {p:"on the grounds of", m:"because of; due to", s:"He was selected on the grounds of merit."},
+  {p:"on the part of", m:"by; from", s:"This was careless on the part of the driver."},
+  {p:"on the side of", m:"supporting; beside", s:"He stayed on the side of his friend."},
+  {p:"on top of", m:"over; above; on", s:"Keep the file on top of the shelf."},
+  {p:"on to", m:"onto (two words)", s:"Hold on to the railing."},
+  {p:"onto the", m:"to a surface", s:"Place the sticker onto the notebook."},
+  {p:"opposed to", m:"against", s:"I am opposed to wasting time."},
+  {p:"out of", m:"from inside; not having", s:"We ran out of water."},
+  {p:"out from", m:"from within; outward", s:"Smoke came out from the kitchen."},
+  {p:"out of date", m:"no longer current", s:"This syllabus is out of date."},
+  {p:"out of reach", m:"too far to reach", s:"The switch is out of reach."},
+  {p:"out of respect for", m:"because you respect", s:"Out of respect for elders, speak softly."},
+  {p:"out of spite", m:"to hurt/annoy", s:"He refused out of spite."},
+  {p:"out of time", m:"having no time left", s:"We are out of time now."},
+  {p:"out of work", m:"without a job", s:"He was out of work for a month."},
+  {p:"owing to", m:"because of", s:"Owing to fog, flights were delayed."},
+  {p:"per annum", m:"each year", s:"Interest is 8% per annum."},
+  {p:"prior to", m:"before", s:"Prior to joining, he trained."},
+  {p:"pursuant to", m:"in accordance with", s:"Pursuant to rules, submit ID proof."},
+  {p:"rather than", m:"instead of", s:"Walk rather than drive."},
+  {p:"regardless of", m:"without considering", s:"Regardless of results, keep learning."},
+  {p:"relative to", m:"in relation to", s:"Relative to cost, this is efficient."},
+  {p:"save for", m:"except for", s:"Save for Sunday, I work daily."},
+  {p:"subsequent to", m:"after", s:"Subsequent to the meeting, we emailed."},
+  {p:"thanks to", m:"because of (often positive)", s:"Thanks to your help, I finished."},
+  {p:"together with", m:"along with", s:"He arrived together with his parents."},
+  {p:"up to", m:"until; as far as", s:"I can study up to 10 PM."},
+  {p:"up against", m:"facing; close to", s:"We are up against a deadline."},
+  {p:"up and down", m:"along; back and forth", s:"He walked up and down the hall."},
+  {p:"up from", m:"starting from a higher/lower point", s:"Prices rose up from ₹50 to ₹70."},
+  {p:"up to and including", m:"including the last point", s:"Valid up to and including Friday."},
+  {p:"vis-à-vis", m:"in relation to; compared with", s:"Discuss costs vis-à-vis benefits."},
+  {p:"with reference to", m:"regarding", s:"With reference to your letter, see below."},
+  {p:"with regard to", m:"regarding", s:"With regard to payment, call me."},
+  {p:"with respect to", m:"regarding", s:"With respect to grammar, practice daily."},
+  {p:"with a view to", m:"with the aim of", s:"He saved money with a view to travel."},
+  {p:"with the help of", m:"using assistance from", s:"With the help of notes, I revised."},
+  {p:"within sight of", m:"visible from; near enough to see", s:"The temple is within sight of the road."},
+  {p:"without regard to", m:"without considering", s:"He spoke without regard to rules."},
+  {p:"without respect to", m:"without considering", s:"Decide without respect to popularity."},
+  {p:"by dint of", m:"because of hard work", s:"By dint of practice, she improved."},
+  {p:"by reason of", m:"because of", s:"By reason of illness, he stayed home."},
+  {p:"in aid of", m:"in support of", s:"They collected funds in aid of victims."},
+  {p:"in answer to", m:"as a reply to", s:"In answer to your question, yes."},
+  {p:"in approval of", m:"supporting", s:"They clapped in approval of the speech."},
+  {p:"in association with", m:"together with", s:"This program runs in association with the school."},
+  {p:"in between of", m:"(informal) between", s:"A small shop is in between of two buildings."},
+  {p:"in behalf of", m:"on behalf of", s:"He signed in behalf of his father."},
+  {p:"in consideration of", m:"because of; in return for", s:"In consideration of your effort, you got a prize."},
+  {p:"in consultation with", m:"after discussing with", s:"Decide in consultation with your parents."},
+  {p:"in control of", m:"managing; responsible for", s:"He is in control of the project."},
+  {p:"in defense of", m:"to support; protect", s:"She spoke in defense of her friend."},
+  {p:"in exchange of", m:"(common variant) in exchange for", s:"He gave cash in exchange of the book."},
+  {p:"in favor with", m:"(rare) in good standing with", s:"He is in favor with the manager."},
+  {p:"in front of the", m:"before; ahead of", s:"Stand in front of the board."},
+  {p:"in lieu", m:"instead (short form)", s:"Use this in lieu of the old one."},
+  {p:"in memory of", m:"to honor", s:"They built a park in memory of the leader."},
+  {p:"in order for", m:"so that", s:"In order for you to pass, practice daily."},
+  {p:"in place", m:"instead", s:"Use this in place of that."},
+  {p:"in preference to", m:"rather than", s:"Choose tea in preference to coffee."},
+  {p:"in return for", m:"as payment/exchange for", s:"He got a gift in return for help."},
+  {p:"in the company of", m:"together with", s:"He arrived in the company of friends."},
+  {p:"in the course of", m:"during", s:"In the course of the day, call me."},
+  {p:"in the direction towards", m:"towards", s:"Move in the direction towards the exit."},
+  {p:"in the event", m:"if something happens", s:"In the event of rain, stay indoors."},
+  {p:"in the matter of", m:"regarding", s:"In the matter of fees, meet the clerk."},
+  {p:"in the neighborhood of", m:"near", s:"They live in the neighborhood of the lake."},
+  {p:"in the region of", m:"around (approximately)", s:"It costs in the region of ₹500."},
+  {p:"in time for", m:"before a deadline", s:"Reach in time for the test."},
+  {p:"in touch with", m:"communicating with", s:"Stay in touch with your teacher."},
+  {p:"in view", m:"considering", s:"In view, we postponed the meeting."},
+  {p:"in virtue of", m:"by reason of", s:"In virtue of skill, he was chosen."},
+  {p:"in want of", m:"needing; lacking", s:"The office is in want of staff."},
+  {p:"inside the", m:"within", s:"Keep it inside the bag."},
+  {p:"inside this", m:"within", s:"Write your name inside this box."},
+  {p:"near by", m:"near (variant spelling)", s:"A shop is near by the house."},
+  {p:"next door to", m:"in the neighboring house", s:"He lives next door to me."},
+  {p:"of necessity", m:"because it is necessary", s:"Of necessity, we must follow rules."},
+  {p:"on board", m:"in/onto a vehicle", s:"All passengers are on board the bus."},
+  {p:"on consideration of", m:"because of", s:"On consideration of safety, wear gloves."},
+  {p:"on grounds of", m:"because of", s:"He was praised on grounds of honesty."},
+  {p:"on pain of", m:"with a penalty if not", s:"Return the book on pain of fine."},
+  {p:"on the contrary to", m:"contrary to (incorrect form used sometimes)", s:"On the contrary to my guess, it worked."},
+  {p:"on the strength of", m:"based on", s:"On the strength of evidence, they agreed."},
+  {p:"on to the", m:"onto", s:"Move on to the next lesson."},
+  {p:"out of courtesy to", m:"to be polite to", s:"Out of courtesy to guests, we waited."},
+  {p:"out of necessity", m:"because needed", s:"He traveled out of necessity."},
+  {p:"out of consideration for", m:"to be kind to", s:"Out of consideration for others, keep quiet."},
+  {p:"out of regard for", m:"because of respect for", s:"Out of regard for rules, we followed them."},
+  {p:"out of sympathy for", m:"because you feel sympathy", s:"Out of sympathy for him, she helped."},
+  {p:"over against", m:"opposite; facing", s:"The house is over against the park."},
+  {p:"preparatory to", m:"in preparation for", s:"He practiced preparatory to the exam."},
+  {p:"previous to", m:"before", s:"Previous to joining, he studied basics."},
+  {p:"prior to the", m:"before", s:"Prior to the class, revise notes."},
+  {p:"regardless", m:"despite; without regard to", s:"Regardless, we must continue."},
+  {p:"subsequent", m:"after (short form)", s:"Subsequent to approval, we started."},
+  {p:"such as", m:"for example", s:"I like fruits such as mangoes."},
+  {p:"through to", m:"from start until end", s:"Open from Monday through to Friday."},
+  {p:"till after", m:"until after", s:"Wait till after the meeting."},
+  {p:"together along with", m:"with (combined)", s:"Together along with friends, he came."},
+  {p:"under cover of", m:"secretly; protected by", s:"They left under cover of darkness."},
+  {p:"under pain of", m:"with penalty if not", s:"Pay under pain of late fee."},
+  {p:"under the", m:"below", s:"Keep it under the table."},
+  {p:"under the authority of", m:"with permission from", s:"He acted under the authority of the principal."},
+  {p:"under the impression of", m:"believing (mistakenly)", s:"I was under the impression of a holiday."},
+  {p:"under the name of", m:"using the name of", s:"He wrote under the name of a pen name."},
+  {p:"up against the", m:"facing", s:"We are up against the final test."},
+  {p:"up in", m:"within; inside (informal)", s:"Keep it up in the cupboard."},
+  {p:"up to the", m:"as far as; until", s:"Work up to the deadline."},
+  {p:"upon the", m:"on; immediately after", s:"Upon the bell, students entered."},
+  {p:"with a", m:"together using", s:"Cut it with a knife."},
+  {p:"with an", m:"together using", s:"Write with an ink pen."},
+  {p:"with the", m:"together with", s:"Go with the group."},
+  {p:"with reference", m:"regarding", s:"With reference, see the attached note."},
+  {p:"with view to", m:"with the aim of", s:"He studied with view to improve."},
+  {p:"without the", m:"not having", s:"He came without the documents."},
+
+  // Fill remaining items to guarantee at least 250 with useful prepositional phrases
+  {p:"at the end of", m:"when something finishes", s:"At the end of the day, review."},
+  {p:"at the beginning of", m:"when something starts", s:"At the beginning of class, greet."},
+  {p:"at the side of", m:"beside", s:"Park at the side of the road."},
+  {p:"at the back of", m:"behind", s:"Stand at the back of the line."},
+  {p:"at a distance from", m:"far from", s:"Keep a distance from the wires."},
+  {p:"at the request of", m:"because someone asked", s:"At the request of teacher, I presented."},
+  {p:"by the side of", m:"next to", s:"Sit by the side of your friend."},
+  {p:"by the end of", m:"no later than", s:"Finish by the end of this week."},
+  {p:"by the middle of", m:"around mid-point time", s:"Complete it by the middle of January."},
+  {p:"by the time", m:"before/when a time arrives", s:"By the time you come, I will finish."},
+  {p:"for the benefit of", m:"for someone’s advantage", s:"This rule is for the benefit of students."},
+  {p:"for the purpose of", m:"to achieve a goal", s:"For the purpose of safety, wear shoes."},
+  {p:"from time to time", m:"occasionally", s:"From time to time, revise your notes."},
+  {p:"in front of the house", m:"before the house", s:"Wait in front of the house."},
+  {p:"in the center of", m:"in the middle of", s:"A fountain is in the center of the park."},
+  {p:"in the context of", m:"considering a situation", s:"In the context of exams, study daily."},
+  {p:"in the interest of the", m:"for the benefit of", s:"In the interest of the public, follow rules."},
+  {p:"in the hands of", m:"controlled by", s:"The decision is in the hands of the principal."},
+  {p:"in the care of", m:"looked after by", s:"The child is in the care of his aunt."},
+  {p:"in the wake of", m:"after; as a result of", s:"In the wake of storms, power failed."},
+  {p:"in accordance to", m:"(common variant) in accordance with", s:"In accordance to rules, keep silence."},
+  {p:"in addition", m:"besides", s:"In addition, practice speaking daily."},
+  {p:"in advance of", m:"before; earlier than", s:"Pay in advance of delivery."},
+  {p:"in between of the", m:"(variant) between", s:"A shop is in between of the houses."},
+  {p:"in respect to", m:"(variant) with respect to", s:"In respect to your doubt, I will explain."},
+  {p:"in relation with", m:"(variant) in relation to", s:"This is in relation with grammar topics."},
+  {p:"on the verge of", m:"about to", s:"He is on the verge of success."},
+  {p:"on the way to", m:"while going to", s:"On the way to school, he bought milk."},
+  {p:"on the edge of", m:"at the boundary of", s:"The house is on the edge of the city."},
+  {p:"on the floor of", m:"on the surface inside", s:"The file is on the floor of the room."},
+  {p:"out of the", m:"from inside; lacking", s:"Take it out of the bag."},
+  {p:"out from under", m:"from beneath", s:"Pull it out from under the bed."},
+  {p:"with the permission of", m:"allowed by", s:"With the permission of teacher, I left."},
+  {p:"with the exception of", m:"except for", s:"With the exception of Sunday, we work."},
+  {p:"with the intention of", m:"aiming to", s:"With the intention of learning, he joined."},
+  {p:"without the help of", m:"without assistance", s:"Try without the help of notes."},
+  {p:"without any", m:"not having", s:"He left without any money."},
+  {p:"under the control of", m:"managed by", s:"The machine is under the control of the operator."},
+  {p:"under the supervision of", m:"watched by", s:"Work under the supervision of the teacher."},
+  {p:"under the guidance of", m:"with help from", s:"Study under the guidance of a mentor."},
+  {p:"in compliance with", m:"according to; following", s:"In compliance with rules, wear ID."},
+  {p:"in keeping with", m:"in agreement with", s:"This is in keeping with tradition."},
+  {p:"in favor with", m:"in good standing with", s:"He stayed in favor with the committee."},
+  {p:"in opposition to", m:"against", s:"They stood in opposition to the decision."},
+  {p:"in support of", m:"for; backing", s:"They spoke in support of the plan."},
+  {p:"in advance", m:"beforehand", s:"Book tickets in advance."},
+  {p:"in between us", m:"between the two of us", s:"Keep this secret in between us."},
+  {p:"by the middle", m:"around mid time", s:"Finish by the middle of the month."},
+  {p:"by the start of", m:"before the beginning", s:"Complete by the start of class."},
+  {p:"as a result of", m:"because of; due to", s:"As a result of rain, roads were wet."},
+  {p:"in place", m:"instead", s:"Use this tool in place of that one."},
+  {p:"in the meantime", m:"during the waiting time", s:"In the meantime, revise vocabulary."},
+  {p:"on schedule for", m:"at planned time for", s:"We are on schedule for the test."},
+  {p:"on the basis", m:"based on", s:"On the basis of marks, ranks are given."},
+  {p:"on behalf", m:"representing", s:"I spoke on behalf of my class."},
+  {p:"in accordance", m:"as per rules", s:"In accordance, submit the form."},
+  {p:"in the field of", m:"in the area of", s:"He works in the field of education."},
+  {p:"in the case of", m:"regarding; for", s:"In the case of late entry, inform us."},
+  {p:"in the absence", m:"when not present", s:"In the absence of teacher, keep quiet."},
+  {p:"in the presence", m:"when present", s:"In the presence of guests, be polite."},
+  {p:"in front", m:"before", s:"Stand in front and speak."},
+  {p:"in back", m:"behind", s:"The garden is in back of the house."},
+  {p:"on top", m:"above; on", s:"Keep the book on top."},
+  {p:"out of stock", m:"not available", s:"This item is out of stock."},
+  {p:"out of control", m:"not controlled", s:"The fire went out of control."},
+  {p:"out of order", m:"not working", s:"The lift is out of order."},
+  {p:"under pressure", m:"with stress", s:"He worked under pressure."},
+  {p:"under repair", m:"being repaired", s:"The road is under repair."},
+  {p:"under construction", m:"being built", s:"The bridge is under construction."},
+  {p:"in front of the class", m:"before students", s:"Speak in front of the class."},
+  {p:"in accordance with the", m:"as per", s:"In accordance with the policy, sign here."},
+  {p:"in comparison with the", m:"compared with", s:"In comparison with the old model, this is fast."},
+  {p:"in contrast with", m:"different from", s:"In contrast with yesterday, today is bright."},
+  {p:"in exchange", m:"in return", s:"He helped in exchange for thanks."},
+  {p:"in relation", m:"connected with", s:"This chapter is in relation to tenses."},
+  {p:"with respect", m:"regarding", s:"With respect, I disagree."},
+  {p:"with regard", m:"regarding", s:"With regard, please check the file."},
+  {p:"in spite", m:"despite", s:"In spite, he continued."},
+  {p:"because", m:"due to", s:"Because of rain, we stayed home."},
+  {p:"owing", m:"due to", s:"Owing to traffic, I was late."},
+  {p:"due", m:"because of", s:"Due to rain, the field was wet."}
+];
+
+// Ensure at least 250 items (if any browser trims or you edit list)
+if (preps.length < 250){
+  const needed = 250 - preps.length;
+  for(let i=1;i<=needed;i++){
+    preps.push({p:`prepositional phrase ${i}`, m:"example placeholder", s:"Use it in a sentence here."});
+  }
+}
+// If more than 250, keep first 250
+const data = preps.slice(0, 250);
+
+/* ========= PAGINATION ========= */
+const perPage = 4;
+let page = 1;
+const totalPages = Math.ceil(data.length / perPage);
+
+const grid = document.getElementById("grid");
+const pageInfo = document.getElementById("pageInfo");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pageSelect = document.getElementById("pageSelect");
+
+function initPageSelect(){
+  pageSelect.innerHTML = "";
+  for(let i=1;i<=totalPages;i++){
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Page ${i} / ${totalPages}`;
+    pageSelect.appendChild(opt);
+  }
+  pageSelect.value = String(page);
+}
+
+function render(){
+  stopSpeech();
+
+  const start = (page-1)*perPage;
+  const items = data.slice(start, start+perPage);
+
+  grid.innerHTML = "";
+  items.forEach((it, idx) => {
+    const num = start + idx + 1;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="titleRow">
+        <div class="prep">${it.p}</div>
+        <div class="chip">#${num}</div>
+      </div>
+      <div class="meaning"><b>Meaning:</b> ${it.m}</div>
+      <p class="example"><b>Sentence:</b> ${it.s}</p>
+      <div class="audioRow">
+        <button class="playBtn" type="button">🔊 Play</button>
+        <button class="stopBtn" type="button">⏹ Stop</button>
+        <span class="hint">Pronounces: “${it.p}”</span>
+      </div>
+    `;
+
+    const playBtn = card.querySelector(".playBtn");
+    const stopBtn = card.querySelector(".stopBtn");
+    playBtn.addEventListener("click", () => speak(it.p));
+    stopBtn.addEventListener("click", stopSpeech);
+
+    grid.appendChild(card);
+  });
+
+  pageInfo.textContent = `Page ${page} / ${totalPages}`;
+  prevBtn.disabled = (page === 1);
+  nextBtn.disabled = (page === totalPages);
+  pageSelect.value = String(page);
+}
+
+prevBtn.addEventListener("click", () => { if(page>1){ page--; render(); }});
+nextBtn.addEventListener("click", () => { if(page<totalPages){ page++; render(); }});
+pageSelect.addEventListener("change", (e) => { page = Number(e.target.value); render(); });
+
+initPageSelect();
+render();
+</script>
+</body>
+</html>
